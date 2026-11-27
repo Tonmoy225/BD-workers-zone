@@ -13,6 +13,7 @@ import {
   HiOutlinePhone,
 } from "react-icons/hi2";
 import AppNav from "@/components/AppNav";
+import { useAuthGate } from "@/components/AuthGate";
 import { CATEGORY_META } from "@/lib/categories";
 import { formatBDT, formatBDPhone, timeAgo } from "@/lib/format";
 import type { Category } from "@/models/Worker";
@@ -58,6 +59,7 @@ const STATUS_LABEL: Record<string, string> = {
 export default function JobDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = usePromise(params);
   const router = useRouter();
+  const { requireAuth } = useAuthGate();
   const [job, setJob] = useState<JobDetail | null>(null);
   const [failed, setFailed] = useState(false);
   const [message, setMessage] = useState("");
@@ -75,8 +77,12 @@ export default function JobDetailPage({ params }: { params: Promise<{ id: string
       .catch(() => setFailed(true));
   }, [id]);
 
-  async function apply(e: FormEvent) {
+  function apply(e: FormEvent) {
     e.preventDefault();
+    requireAuth(() => { void submitApplication(); });
+  }
+
+  async function submitApplication() {
     setBusy(true);
     setError(null);
     const res = await fetch(`/api/jobs/${id}/apply`, {

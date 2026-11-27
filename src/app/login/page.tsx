@@ -33,7 +33,8 @@ export default function LoginPage() {
       setError("Invalid email or password. Please try again.");
       return;
     }
-    router.push("/dashboard");
+    const callbackUrl = new URLSearchParams(window.location.search).get("callbackUrl");
+    router.push(callbackUrl || "/dashboard");
   }
 
   return (

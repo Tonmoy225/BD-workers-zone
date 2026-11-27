@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState, use as usePromise } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { HiChevronLeft, HiOutlinePhone, HiOutlineCheckBadge, HiOutlineMapPin, HiStar, HiOutlineStar } from "react-icons/hi2";
 import AppNav from "@/components/AppNav";
+import { useAuthGate } from "@/components/AuthGate";
 import SmartImage from "@/components/SmartImage";
 import { workerPhoto } from "@/lib/fakeImages";
 import { averageRating, trustLabel, trustScore } from "@/lib/trust";
@@ -36,6 +36,7 @@ type WorkerDetail = {
 export default function WorkerProfilePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = usePromise(params);
   const router = useRouter();
+  const { requireAuth } = useAuthGate();
 
   const [worker, setWorker] = useState<WorkerDetail | null>(null);
   const [followLoading, setFollowLoading] = useState(false);
@@ -46,7 +47,12 @@ export default function WorkerProfilePage({ params }: { params: Promise<{ id: st
       .then(setWorker);
   }, [id]);
 
-  async function toggleFollow() {
+  function toggleFollow() {
+    if (!worker) return;
+    requireAuth(() => { void submitFollow(); });
+  }
+
+  async function submitFollow() {
     if (!worker) return;
     setFollowLoading(true);
     const res = await fetch("/api/follow", {
@@ -135,12 +141,13 @@ export default function WorkerProfilePage({ params }: { params: Promise<{ id: st
             {followLoading ? "…" : worker.isFollowing ? "Following" : "+ Follow"}
           </button>
 
-          <Link
-            href={`/payment/${worker._id}`}
+          <button
+            type="button"
+            onClick={() => requireAuth(() => router.push(`/payment/${worker._id}`))}
             className="mt-3 block w-full rounded-full bg-brand-800 py-2.5 text-center text-sm font-semibold text-white shadow-sm transition hover:bg-brand-900"
           >
             Book & Pay
-          </Link>
+          </button>
         </div>
 
         <h2 className="mb-3 mt-6 text-sm font-semibold text-gray-600">Review :</h2>

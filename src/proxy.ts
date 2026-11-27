@@ -1,12 +1,11 @@
 import { auth } from "@/lib/auth";
 import { NextResponse } from "next/server";
 
+// Browsing (/, /categories, /workers, /jobs) is public.
+// Only account actions and personal areas require a session.
 const PROTECTED_PREFIXES = [
   "/dashboard",
   "/profile",
-  "/categories",
-  "/workers",
-  "/payment",
   "/bookings",
   "/notifications",
   "/settings",
@@ -30,9 +29,6 @@ export const config = {
   matcher: [
     "/dashboard/:path*",
     "/profile/:path*",
-    "/categories/:path*",
-    "/workers/:path*",
-    "/payment/:path*",
     "/bookings/:path*",
     "/notifications/:path*",
     "/settings/:path*",

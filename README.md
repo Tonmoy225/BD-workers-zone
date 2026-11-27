@@ -37,6 +37,7 @@ Built to showcase: **HTML/CSS, JavaScript, ES6, TypeScript, React, Next.js, Mong
 - Responsive layout with a mobile top bar and bottom navigation
 - **Light / dark mode** toggle in every header, persisted in `localStorage`, with gradient dark surfaces; follows your system preference on first visit
 - Accessible **Log out** button in the app header and mobile nav
+- **Public dashboard preview** at `/`: anyone can see stats, categories, workers and challenges; action buttons open a login/signup modal and resume the clicked action after sign-in. Browsing pages (`/categories`, `/workers`, `/jobs`) are public; personal areas remain protected.
 - **Demo image API** (`/api/fake-images`) — curated photos for banners and worker cards, with an automatic offline SVG fallback
 - **Admin panel** (`/admin`) — overview stats plus worker verification, challenge moderation and user role/active management; admin access via seeded account or `ADMIN_EMAIL`
 

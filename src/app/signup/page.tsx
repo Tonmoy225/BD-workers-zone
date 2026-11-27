@@ -44,8 +44,9 @@ export default function SignupPage() {
     const signInRes = await signIn("credentials", { email, password, redirect: false });
     setLoading(false);
 
+    const callbackUrl = new URLSearchParams(window.location.search).get("callbackUrl");
     if (signInRes?.ok) {
-      router.push("/dashboard");
+      router.push(callbackUrl || "/dashboard");
     } else {
       router.push("/login");
     }

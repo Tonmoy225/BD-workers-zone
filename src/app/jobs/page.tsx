@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useAuthGate } from "@/components/AuthGate";
 import {
   HiOutlineDocumentText,
   HiOutlineMapPin,
@@ -28,6 +30,8 @@ type JobItem = {
 };
 
 export default function JobsPage() {
+  const router = useRouter();
+  const { requireAuth } = useAuthGate();
   const [jobs, setJobs] = useState<JobItem[] | null>(null);
   const [category, setCategory] = useState("");
   const [division, setDivision] = useState("");
@@ -54,12 +58,13 @@ export default function JobsPage() {
             <h1 className="mt-1 font-display text-2xl font-bold text-brand-900">Find work that fits your skill</h1>
             <p className="mt-1 text-sm text-gray-500">Open repair, fixing and labour jobs from clients across Bangladesh.</p>
           </div>
-          <Link
-            href="/jobs/post"
+          <button
+            type="button"
+            onClick={() => requireAuth(() => router.push("/jobs/post"))}
             className="inline-flex items-center gap-1.5 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-semibold text-white shadow-card hover:bg-brand-600"
           >
             <HiOutlinePlus className="h-4 w-4" /> Post a challenge
-          </Link>
+          </button>
         </div>
 
         {/* Filters */}
