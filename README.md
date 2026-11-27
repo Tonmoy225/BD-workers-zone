@@ -34,6 +34,11 @@ Built to showcase: **HTML/CSS, JavaScript, ES6, TypeScript, React, Next.js, Mong
 - **Trust score** — computed from ratings, completed jobs, followers and verification; shown on cards and profiles
 - **Bangladesh categories** — plumber, carpenter, painter, cleaner, AC/appliance repair, mason, labourer, pest control (plus the original ones)
 - Bangladesh locale — 8 divisions, ৳ pricing and `+880` phone formatting
+- Responsive layout with a mobile top bar and bottom navigation
+- **Light / dark mode** toggle in every header, persisted in `localStorage`, with gradient dark surfaces; follows your system preference on first visit
+- Accessible **Log out** button in the app header and mobile nav
+- **Demo image API** (`/api/fake-images`) — curated photos for banners and worker cards, with an automatic offline SVG fallback
+- **Admin panel** (`/admin`) — overview stats plus worker verification, challenge moderation and user role/active management; admin access via seeded account or `ADMIN_EMAIL`
 
 ## Getting started
 
@@ -70,8 +75,9 @@ http://localhost:3000/api/seed
 This populates MongoDB with 10 sample workers and 4 sample challenges so you have something to browse immediately. It also creates two demo accounts (both password `12345678`):
 - `client@bdfixer.local` — post/accept/complete challenges
 - `worker@bdfixer.local` — worker profile with assigned jobs
+- `admin@bdfixer.local` — admin panel access
 
-The route is automatically disabled in production.
+The route is automatically disabled in production. To make another account an admin, set `ADMIN_EMAIL` in `.env.local` before that account signs up.
 
 ## Deploying to Vercel
 

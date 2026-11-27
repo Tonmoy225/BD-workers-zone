@@ -43,6 +43,10 @@ export async function POST(req: Request) {
       email: email.toLowerCase(),
       password: hashed,
       provider: "credentials",
+      role:
+        process.env.ADMIN_EMAIL && email.toLowerCase() === process.env.ADMIN_EMAIL.toLowerCase()
+          ? "admin"
+          : "user",
     });
 
     return NextResponse.json(

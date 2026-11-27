@@ -8,6 +8,8 @@ export interface IUser extends Document {
   address?: string;
   phone?: string;
   provider: "credentials" | "google" | "github" | "facebook";
+  role: "user" | "admin";
+  active: boolean;
   createdAt: Date;
 }
 
@@ -20,6 +22,8 @@ const UserSchema = new Schema<IUser>(
     address: { type: String, default: "" },
     phone: { type: String, default: "" },
     provider: { type: String, enum: ["credentials", "google", "github", "facebook"], default: "credentials" },
+    role: { type: String, enum: ["user", "admin"], default: "user" },
+    active: { type: Boolean, default: true },
   },
   { timestamps: true }
 );

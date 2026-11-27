@@ -24,7 +24,7 @@ const providers: Provider[] = [
 
       await connectDB();
       const user = await User.findOne({ email: email.toLowerCase() }).select("+password");
-      if (!user || !user.password) return null;
+      if (!user || !user.password || user.active === false) return null;
 
       const valid = await bcrypt.compare(password, user.password);
       if (!valid) return null;
@@ -98,12 +98,18 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         await connectDB();
         const dbUser = await User.findOne({ email: user.email });
         if (dbUser) token.uid = dbUser._id.toString();
+        const adminEmail = process.env.ADMIN_EMAIL?.toLowerCase();
+        const isAdminByEnv = !!adminEmail && user.email.toLowerCase() === adminEmail;
+        token.role = isAdminByEnv || dbUser?.role === "admin" ? "admin" : "user";
       }
       return token;
     },
     async session({ session, token }) {
       if (session.user && token.uid) {
-        (session.user as { id?: string }).id = token.uid as string;
+        session.user.id = token.uid as string;
+      }
+      if (session.user) {
+        session.user.role = token.role === "admin" ? "admin" : "user";
       }
       return session;
     },

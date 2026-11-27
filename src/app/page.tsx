@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useSession } from "next-auth/react";
+import { signOut, useSession } from "next-auth/react";
 import {
   HiArrowRight,
   HiOutlineCheckBadge,
@@ -16,7 +16,9 @@ import {
   HiOutlineStar,
 } from "react-icons/hi2";
 import Logo from "@/components/Logo";
-import HeroIllustration from "@/components/HeroIllustration";
+import ThemeToggle from "@/components/ThemeToggle";
+import SmartImage from "@/components/SmartImage";
+import { bannerPhoto } from "@/lib/fakeImages";
 import { CATEGORY_META, POPULAR_CATEGORIES } from "@/lib/categories";
 import type { Category } from "@/models/Worker";
 
@@ -78,12 +80,22 @@ export default function LandingPage() {
             <Link href="/worker" className="hover:text-brand-700">For workers</Link>
           </nav>
           <div className="flex items-center gap-2">
+            <ThemeToggle compact />
             <Link
               href={homeHref}
               className="hidden rounded-full px-4 py-2 text-sm font-semibold text-brand-700 hover:bg-brand-50 sm:block"
             >
               {session?.user ? "Dashboard" : "Login"}
             </Link>
+            {session?.user && (
+              <button
+                type="button"
+                onClick={() => signOut({ callbackUrl: "/" })}
+                className="hidden rounded-full px-3 py-2 text-sm font-semibold text-gray-500 hover:bg-red-50 hover:text-red-600 sm:block"
+              >
+                Log out
+              </button>
+            )}
             <Link
               href={signupHref}
               className="inline-flex items-center gap-1 rounded-full bg-brand-500 px-4 py-2 text-sm font-semibold text-white shadow-card transition hover:bg-brand-600"
@@ -134,7 +146,12 @@ export default function LandingPage() {
           </div>
           <div className="relative">
             <div className="rounded-3xl bg-white/10 p-3 backdrop-blur-sm">
-              <HeroIllustration className="w-full rounded-2xl" />
+              <SmartImage
+                src={bannerPhoto(0)}
+                alt="Skilled workers serving homes across Bangladesh"
+                label="BD"
+                className="h-56 w-full rounded-2xl object-cover md:h-72"
+              />
             </div>
             <div className="absolute -bottom-5 left-4 flex items-center gap-3 rounded-2xl bg-white p-3 text-brand-900 shadow-xl sm:left-10">
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-50 text-brand-600">

@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Class-based dark mode: the <html> element gets a `dark` class. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #f7faf8;
   --foreground: #16241d;
@@ -47,4 +50,116 @@ body {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Dark theme                                                          */
+/* ------------------------------------------------------------------ */
+.dark {
+  --background: #0a1018;
+  --foreground: #e8eef5;
+  color-scheme: dark;
+}
+
+.dark body {
+  background: radial-gradient(1100px 560px at 12% -8%, #163a2e 0%, #0d1826 46%, #080d16 100%) fixed;
+  color: var(--foreground);
+}
+
+/* Let page wrappers show the body gradient through. */
+.dark .bg-background {
+  background-color: transparent;
+}
+
+/* Translucent nav bars use opacity-modifier classes, so target them directly. */
+.dark header,
+.dark nav.fixed {
+  background-color: rgba(13, 20, 31, 0.94) !important;
+}
+
+/* Surfaces */
+.dark .bg-white {
+  background-color: #121b28;
+}
+.dark .bg-gray-50 {
+  background-color: #172231;
+}
+.dark .bg-gray-100 {
+  background-color: #1d2939;
+}
+.dark .bg-gray-200 {
+  background-color: #273449;
+}
+.dark .bg-gray-300 {
+  background-color: #33415a;
+}
+.dark .bg-gray-900 {
+  background-color: #0c1420;
+}
+.dark .bg-black {
+  background-color: #05080d;
+}
+
+/* Brand-tinted surfaces keep their green identity, softly shaded. */
+.dark .bg-brand-50 {
+  background-color: rgba(45, 191, 127, 0.14);
+}
+.dark .bg-brand-100 {
+  background-color: rgba(45, 191, 127, 0.22);
+}
+.dark .bg-brand-200 {
+  background-color: rgba(45, 191, 127, 0.3);
+}
+
+/* Text */
+.dark .text-gray-300 { color: #93a2b6; }
+.dark .text-gray-400 { color: #8b9aae; }
+.dark .text-gray-500 { color: #a9b6c7; }
+.dark .text-gray-600 { color: #c0cad8; }
+.dark .text-gray-700 { color: #d8e1ec; }
+.dark .text-gray-800 { color: #e4ebf4; }
+.dark .text-gray-900 { color: #f2f6fb; }
+.dark .text-brand-200 { color: #bdf3d8; }
+.dark .text-brand-300 { color: #93ebbe; }
+.dark .text-brand-500 { color: #4ed398; }
+.dark .text-brand-600 { color: #63e0ab; }
+.dark .text-brand-700 { color: #7ce9bb; }
+.dark .text-brand-800 { color: #9af0cd; }
+.dark .text-brand-900 { color: #c6f8e1; }
+
+/* Borders */
+.dark .border-gray-100 { border-color: #223047; }
+.dark .border-gray-200 { border-color: #2c3a50; }
+.dark .border-brand-100 { border-color: #1d4737; }
+.dark .border-brand-200 { border-color: #25684a; }
+.dark .border-brand-500 { border-color: #2fbf7f; }
+
+/* Shadows & gradients */
+.dark .shadow-card {
+  box-shadow: 0 8px 30px -10px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(92, 217, 158, 0.05);
+}
+.dark .shadow-nav {
+  box-shadow: 0 -2px 20px rgba(0, 0, 0, 0.45);
+}
+.dark .bg-brand-gradient {
+  background: linear-gradient(150deg, #177f54 0%, #0c4a33 48%, #07281c 100%);
+}
+.dark .bg-brand-gradient-soft {
+  background: linear-gradient(150deg, #2a9c6d 0%, #0f6b48 55%, #09331f 100%);
+}
+
+/* Inputs and form controls */
+.dark input,
+.dark textarea,
+.dark select {
+  color-scheme: dark;
+}
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #7d8ca0;
+}
+
+/* Smooth theme switch for the page shell only. */
+body {
+  transition: background-color 200ms ease, color 200ms ease;
 }

@@ -19,7 +19,7 @@ import {
 } from "react-icons/hi2";
 import AppNav from "@/components/AppNav";
 import WorkerCard, { type WorkerCardData } from "@/components/WorkerCard";
-import WorkerScene from "@/components/WorkerScene";
+import SmartImage from "@/components/SmartImage";
 import { CATEGORY_META, POPULAR_CATEGORIES } from "@/lib/categories";
 import { formatBDT, timeAgo } from "@/lib/format";
 import type { Category } from "@/models/Worker";
@@ -41,11 +41,22 @@ export default function DashboardPage() {
   const [workers, setWorkers] = useState<WorkerCardData[]>([]);
   const [jobs, setJobs] = useState<JobItem[]>([]);
   const [myJobs, setMyJobs] = useState<JobItem[]>([]);
+  const [banners, setBanners] = useState<{ url: string; fallback: string }[]>([]);
+  const [slide, setSlide] = useState(0);
 
   useEffect(() => {
     fetch("/api/workers").then((r) => r.json()).then(setWorkers).catch(() => setWorkers([]));
     fetch("/api/jobs?status=open").then((r) => r.json()).then(setJobs).catch(() => setJobs([]));
     fetch("/api/jobs?mine=1").then((r) => (r.ok ? r.json() : [])).then(setMyJobs).catch(() => setMyJobs([]));
+    fetch("/api/fake-images?type=banners&count=4")
+      .then((r) => r.json())
+      .then((d) => setBanners(d.images ?? []))
+      .catch(() => setBanners([]));
+  }, []);
+
+  useEffect(() => {
+    const t = setInterval(() => setSlide((s) => (s + 1) % 4), 4500);
+    return () => clearInterval(t);
   }, []);
 
   const firstName = session?.user?.name?.split(" ")[0] || "there";
@@ -85,7 +96,12 @@ export default function DashboardPage() {
 
         {/* Hero banner */}
         <section className="relative overflow-hidden rounded-3xl shadow-card">
-          <WorkerScene variant="team" className="h-44 w-full object-cover md:h-60" />
+          <SmartImage
+            src={banners[slide]?.url}
+            alt="Local workers at work"
+            label="BD"
+            className="h-44 w-full object-cover md:h-60"
+          />
           <div className="absolute inset-0 bg-gradient-to-r from-brand-900/90 via-brand-800/80 to-transparent" />
           <div className="absolute inset-y-0 left-0 flex w-3/5 max-w-sm flex-col justify-center px-6 text-white md:px-9">
             <span className="inline-flex w-fit items-center gap-1 rounded-full bg-white/15 px-3 py-1 text-[11px] font-medium">

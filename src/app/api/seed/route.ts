@@ -5,6 +5,7 @@ import { connectDB } from "@/lib/mongodb";
 import Worker from "@/models/Worker";
 import Job from "@/models/Job";
 import User from "@/models/User";
+import { WORKER_PHOTOS } from "@/lib/fakeImages";
 
 const review = (behavior: string, workingSkill: string, comment: string) => ({
   author: "verified client",
@@ -40,14 +41,21 @@ export async function GET() {
   const client = await User.findOneAndUpdate(
     { email: "client@bdfixer.local" },
     {
-      $set: { name: "Demo Client", password: hashed, provider: "credentials", address: "Dhaka" },
+      $set: { name: "Demo Client", password: hashed, provider: "credentials", address: "Dhaka", role: "user", active: true },
     },
     { upsert: true, new: true }
   );
 
+  const adminUser = await User.findOneAndUpdate(
+    { email: "admin@bdfixer.local" },
+    { $set: { name: "BD Fixer Admin", password: hashed, provider: "credentials", role: "admin", active: true } },
+    { upsert: true, new: true }
+  );
+  void adminUser;
+
   const workerUser = await User.findOneAndUpdate(
     { email: "worker@bdfixer.local" },
-    { $set: { name: "Karim Mia", password: hashed, provider: "credentials", address: "Khulna" } },
+    { $set: { name: "Karim Mia", password: hashed, provider: "credentials", address: "Khulna", role: "user", active: true } },
     { upsert: true, new: true }
   );
 
@@ -58,7 +66,7 @@ export async function GET() {
       verified: true,
       available: true,
       bio: "",
-      photoUrl: "",
+      photoUrl: WORKER_PHOTOS[i % WORKER_PHOTOS.length],
       followerCount: 0,
       ...(i === 4 ? { userId: workerUser._id } : {}),
     }))
@@ -147,6 +155,7 @@ export async function GET() {
     accounts: [
       { email: "client@bdfixer.local", password: "12345678", role: "client" },
       { email: "worker@bdfixer.local", password: "12345678", role: "worker" },
+      { email: "admin@bdfixer.local", password: "12345678", role: "admin" },
     ],
   });
 }

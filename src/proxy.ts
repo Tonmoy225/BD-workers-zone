@@ -12,6 +12,7 @@ const PROTECTED_PREFIXES = [
   "/settings",
   "/worker",
   "/jobs/post",
+  "/admin",
 ];
 
 export default auth((req) => {
@@ -37,5 +38,6 @@ export const config = {
     "/settings/:path*",
     "/worker/:path*",
     "/jobs/post/:path*",
+    "/admin/:path*",
   ],
 };

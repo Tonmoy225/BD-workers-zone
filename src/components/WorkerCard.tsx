@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { HiOutlineCheckBadge, HiOutlineMapPin, HiOutlineStar, HiOutlineUserCircle } from "react-icons/hi2";
+import { HiOutlineCheckBadge, HiOutlineMapPin, HiOutlineStar } from "react-icons/hi2";
 import SmartImage from "@/components/SmartImage";
 import { workerPhoto } from "@/lib/fakeImages";
 import { formatBDT } from "@/lib/format";
@@ -26,7 +26,6 @@ export default function WorkerCard({ worker }: { worker: WorkerCardData }) {
   const score = trustScore(worker);
   const rating = averageRating(worker.reviews ?? []);
   const meta = CATEGORY_META[worker.category as Category];
-  const Icon = meta?.icon ?? HiOutlineUserCircle;
 
   return (
     <Link

@@ -3,8 +3,10 @@
 import { useEffect, useState, use as usePromise } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { HiChevronLeft, HiOutlineUserCircle, HiOutlinePhone, HiOutlineCheckBadge, HiOutlineMapPin, HiStar, HiOutlineStar } from "react-icons/hi2";
+import { HiChevronLeft, HiOutlinePhone, HiOutlineCheckBadge, HiOutlineMapPin, HiStar, HiOutlineStar } from "react-icons/hi2";
 import AppNav from "@/components/AppNav";
+import SmartImage from "@/components/SmartImage";
+import { workerPhoto } from "@/lib/fakeImages";
 import { averageRating, trustLabel, trustScore } from "@/lib/trust";
 import { formatBDPhone, formatBDT } from "@/lib/format";
 
@@ -23,6 +25,7 @@ type WorkerDetail = {
   ratePerVisit: number;
   location?: string;
   division?: string;
+  photoUrl?: string;
   verified?: boolean;
   completedJobs?: number;
   reviews: Review[];
@@ -85,8 +88,13 @@ export default function WorkerProfilePage({ params }: { params: Promise<{ id: st
 
         <div className="rounded-3xl border border-gray-100 bg-white p-6 shadow-card">
           <div className="flex items-center gap-4">
-            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-50 text-brand-600">
-              <HiOutlineUserCircle className="h-10 w-10" />
+            <div className="h-16 w-16 shrink-0 overflow-hidden rounded-full bg-brand-50">
+              <SmartImage
+                src={worker.photoUrl || workerPhoto(worker._id || worker.name)}
+                alt={`${worker.name} profile photo`}
+                label={worker.name}
+                className="h-full w-full object-cover"
+              />
             </div>
             <div>
               <div className="flex items-center gap-1.5">
