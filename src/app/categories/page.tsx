@@ -47,6 +47,7 @@ export default function CategoriesPage() {
                         <Icon className="h-6 w-6" />
                       </div>
                       <span className="text-sm font-medium text-gray-700">{meta.label}</span>
+                      <span className="px-2 text-center text-[11px] leading-4 text-gray-400">{meta.tagline}</span>
                     </Link>
                   );
                 })}

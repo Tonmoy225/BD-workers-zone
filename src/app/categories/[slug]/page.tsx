@@ -2,26 +2,18 @@
 
 import { useEffect, useState, use as usePromise } from "react";
 import Link from "next/link";
-import { HiMagnifyingGlass, HiChevronLeft, HiOutlineUserCircle } from "react-icons/hi2";
+import { HiMagnifyingGlass, HiChevronLeft } from "react-icons/hi2";
 import AppNav from "@/components/AppNav";
+import WorkerCard, { type WorkerCardData } from "@/components/WorkerCard";
 import { CATEGORY_META } from "@/lib/categories";
 import type { Category } from "@/models/Worker";
-
-type WorkerListItem = {
-  _id: string;
-  name: string;
-  phone: string;
-  ratePerVisit: number;
-  available: boolean;
-  photoUrl?: string;
-};
 
 export default function CategoryWorkersPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = usePromise(params);
   const category = slug as Category;
   const meta = CATEGORY_META[category];
 
-  const [workers, setWorkers] = useState<WorkerListItem[] | null>(null);
+  const [workers, setWorkers] = useState<WorkerCardData[] | null>(null);
   const [query, setQuery] = useState("");
 
   useEffect(() => {
@@ -36,7 +28,7 @@ export default function CategoryWorkersPage({ params }: { params: Promise<{ slug
   return (
     <div className="min-h-screen bg-background pb-24 md:pb-0">
       <AppNav />
-      <main className="mx-auto max-w-3xl px-5 pt-6 md:pt-10">
+      <main className="mx-auto max-w-5xl px-5 pt-6 md:pt-10">
         <div className="mb-4 flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2.5 shadow-sm">
           <HiMagnifyingGlass className="h-5 w-5 text-gray-400" />
           <input
@@ -47,9 +39,12 @@ export default function CategoryWorkersPage({ params }: { params: Promise<{ slug
           />
         </div>
 
-        <h1 className="mb-4 text-center font-display text-lg font-semibold text-brand-800">
-          {meta?.label ?? "Workers"} :
-        </h1>
+        <div className="mb-5 text-center">
+          <h1 className="font-display text-xl font-semibold text-brand-800">
+            {meta?.label ?? "Workers"}
+          </h1>
+          {meta && <p className="mt-1 text-xs text-gray-500">{meta.tagline} · verified workers near you</p>}
+        </div>
 
         {workers === null && <p className="text-center text-sm text-gray-400">Loading workers…</p>}
 
@@ -57,19 +52,9 @@ export default function CategoryWorkersPage({ params }: { params: Promise<{ slug
           <p className="text-center text-sm text-gray-400">No workers found in this category yet.</p>
         )}
 
-        <div className="space-y-3">
+        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((w) => (
-            <Link
-              key={w._id}
-              href={`/workers/${w._id}`}
-              className="flex items-center gap-3 rounded-full bg-brand-500 px-4 py-3 text-white shadow-sm transition hover:bg-brand-600"
-            >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/20">
-                <HiOutlineUserCircle className="h-6 w-6" />
-              </span>
-              <span className="flex-1 truncate text-sm font-medium">{w.name}</span>
-              <span className="text-xs text-white/80">৳{w.ratePerVisit}</span>
-            </Link>
+            <WorkerCard key={w._id} worker={w} />
           ))}
         </div>
 

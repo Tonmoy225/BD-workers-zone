@@ -1,6 +1,6 @@
 # BD Fixer
 
-A professional, full-stack local-service marketplace — built from your Figma prototype. Connects users with verified electricians, gas/water-line technicians, and mechanics; book, pay, follow, and review workers, all from one responsive web app (mobile + desktop).
+A professional, full-stack local-service marketplace for Bangladesh — inspired by WorkersHub. Connects clients with verified electricians, plumbers, AC technicians, carpenters, masons, labourers and more. Clients post **challenges** (jobs), workers browse and apply, clients accept and complete, and trust scores grow with ratings and completed work. Responsive on mobile and desktop.
 
 Built to showcase: **HTML/CSS, JavaScript, ES6, TypeScript, React, Next.js, MongoDB, Cloudinary, and Vercel deployment.**
 
@@ -28,6 +28,12 @@ Built to showcase: **HTML/CSS, JavaScript, ES6, TypeScript, React, Next.js, Mong
 - **User profile** — edit name/address, upload avatar photo via Cloudinary
 - **Payment** — bKash-style checkout UI (method select → account number → PIN → success). This is a **UI demo**; wire up bKash's real Tokenized Checkout API in `/api/payment` for live payments (needs a merchant account)
 - Route protection via `proxy.ts`, responsive nav (bottom bar on mobile, top bar on desktop)
+- **WorkersHub-style landing page** — hero, categories, "How it works" for clients & workers, trust features
+- **Challenges (jobs)** — clients post a job with budget (BDT ৳), division and deadline; workers filter, browse and apply; clients accept/reject/complete
+- **Worker dashboard** — create/edit a worker profile, pick skills, toggle availability, see assigned jobs and applications
+- **Trust score** — computed from ratings, completed jobs, followers and verification; shown on cards and profiles
+- **Bangladesh categories** — plumber, carpenter, painter, cleaner, AC/appliance repair, mason, labourer, pest control (plus the original ones)
+- Bangladesh locale — 8 divisions, ৳ pricing and `+880` phone formatting
 
 ## Getting started
 
@@ -61,7 +67,11 @@ With the dev server running, visit:
 ```
 http://localhost:3000/api/seed
 ```
-This populates MongoDB with sample workers (matching the names/categories from your original prototype) so you have something to browse immediately. It's automatically disabled in production.
+This populates MongoDB with 10 sample workers and 4 sample challenges so you have something to browse immediately. It also creates two demo accounts (both password `12345678`):
+- `client@bdfixer.local` — post/accept/complete challenges
+- `worker@bdfixer.local` — worker profile with assigned jobs
+
+The route is automatically disabled in production.
 
 ## Deploying to Vercel
 

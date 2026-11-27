@@ -68,6 +68,9 @@ if (process.env.FACEBOOK_CLIENT_ID && process.env.FACEBOOK_CLIENT_SECRET) {
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   providers,
+  // Auth.js only auto-trusts the host on Vercel. Enable it explicitly so
+  // /api/auth/* works when running locally or on any other host.
+  trustHost: true,
   session: { strategy: "jwt" },
   pages: {
     signIn: "/login",

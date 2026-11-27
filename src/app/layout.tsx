@@ -17,7 +17,7 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   title: "BD Fixer — Find Trusted Local Workers",
   description:
-    "BD Fixer connects you with verified electricians, plumbers, gas-line technicians and mechanics near you — book, pay, and review in one app.",
+    "BD Fixer connects Bangladesh with verified electricians, plumbers, AC technicians, masons and labourers. Post a challenge, hire trusted workers and get real repairs done.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -2,11 +2,21 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { HiOutlineHome, HiOutlineBell, HiOutlineClipboardDocumentList, HiOutlineCog6Tooth, HiOutlineUserCircle } from "react-icons/hi2";
+import {
+  HiOutlineHome,
+  HiOutlineBell,
+  HiOutlineClipboardDocumentList,
+  HiOutlineCog6Tooth,
+  HiOutlineUserCircle,
+  HiOutlineBriefcase,
+  HiOutlineDocumentText,
+} from "react-icons/hi2";
 import Logo from "./Logo";
 
 const NAV_ITEMS = [
   { href: "/dashboard", label: "Home", icon: HiOutlineHome },
+  { href: "/jobs", label: "Challenges", icon: HiOutlineDocumentText },
+  { href: "/worker", label: "Worker", icon: HiOutlineBriefcase },
   { href: "/notifications", label: "Alerts", icon: HiOutlineBell },
   { href: "/bookings", label: "Timeline", icon: HiOutlineClipboardDocumentList },
   { href: "/profile", label: "Profile", icon: HiOutlineUserCircle },
@@ -43,9 +53,9 @@ export default function AppNav() {
         </nav>
       </header>
 
-      {/* Mobile bottom nav */}
+      {/* Mobile bottom nav — primary destinations only */}
       <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 flex items-center justify-around border-t border-gray-200 bg-white/95 py-2 shadow-nav backdrop-blur">
-        {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
+        {NAV_ITEMS.filter((item) => ["/dashboard", "/jobs", "/worker", "/bookings", "/profile"].includes(item.href)).map(({ href, label, icon: Icon }) => {
           const active = pathname === href || pathname.startsWith(href + "/");
           return (
             <Link key={href} href={href} className="flex flex-col items-center gap-0.5 px-3 py-1">

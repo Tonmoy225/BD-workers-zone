@@ -3,8 +3,10 @@
 import { useEffect, useState, use as usePromise } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { HiChevronLeft, HiOutlineUserCircle, HiOutlinePhone, HiStar, HiOutlineStar } from "react-icons/hi2";
+import { HiChevronLeft, HiOutlineUserCircle, HiOutlinePhone, HiOutlineCheckBadge, HiOutlineMapPin, HiStar, HiOutlineStar } from "react-icons/hi2";
 import AppNav from "@/components/AppNav";
+import { averageRating, trustLabel, trustScore } from "@/lib/trust";
+import { formatBDPhone, formatBDT } from "@/lib/format";
 
 type Review = {
   author: string;
@@ -20,6 +22,9 @@ type WorkerDetail = {
   category: string;
   ratePerVisit: number;
   location?: string;
+  division?: string;
+  verified?: boolean;
+  completedJobs?: number;
   reviews: Review[];
   followerCount: number;
   isFollowing: boolean;
@@ -84,17 +89,30 @@ export default function WorkerProfilePage({ params }: { params: Promise<{ id: st
               <HiOutlineUserCircle className="h-10 w-10" />
             </div>
             <div>
-              <h1 className="font-display text-lg font-semibold text-brand-900">{worker.name}</h1>
+              <div className="flex items-center gap-1.5">
+                <h1 className="font-display text-lg font-semibold text-brand-900">{worker.name}</h1>
+                {worker.verified && <HiOutlineCheckBadge className="h-5 w-5 text-brand-500" aria-label="Verified worker" />}
+              </div>
               <p className="flex items-center gap-1 text-sm text-gray-500">
-                <HiOutlinePhone className="h-4 w-4" /> {worker.phone}
+                <HiOutlinePhone className="h-4 w-4" /> {formatBDPhone(worker.phone)}
+              </p>
+              <p className="mt-1 flex items-center gap-1 text-xs text-gray-400">
+                <HiOutlineMapPin className="h-3.5 w-3.5" />
+                {worker.location}{worker.division && worker.location !== worker.division ? `, ${worker.division}` : worker.division || "Bangladesh"}
               </p>
             </div>
           </div>
 
-          <div className="mt-4 flex items-center gap-4 text-xs text-gray-500">
-            <span>{worker.followerCount} following</span>
-            <span>৳{worker.ratePerVisit} / visit</span>
-            <span>{worker.location}</span>
+          <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-gray-500">
+            <span className="rounded-full bg-brand-50 px-3 py-1 font-semibold text-brand-700">
+              Trust {trustScore(worker)} · {trustLabel(trustScore(worker))}
+            </span>
+            <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-3 py-1 font-semibold text-amber-600">
+              <HiStar className="h-3.5 w-3.5" /> {averageRating(worker.reviews).toFixed(1) || "New"}
+            </span>
+            <span>{worker.completedJobs ?? 0} jobs completed</span>
+            <span>{worker.followerCount} followers</span>
+            <span>{formatBDT(worker.ratePerVisit)} / visit</span>
           </div>
 
           <button

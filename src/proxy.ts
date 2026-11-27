@@ -1,7 +1,18 @@
 import { auth } from "@/lib/auth";
 import { NextResponse } from "next/server";
 
-const PROTECTED_PREFIXES = ["/dashboard", "/profile", "/categories", "/workers", "/payment", "/bookings", "/notifications", "/settings"];
+const PROTECTED_PREFIXES = [
+  "/dashboard",
+  "/profile",
+  "/categories",
+  "/workers",
+  "/payment",
+  "/bookings",
+  "/notifications",
+  "/settings",
+  "/worker",
+  "/jobs/post",
+];
 
 export default auth((req) => {
   const { pathname } = req.nextUrl;
@@ -15,5 +26,16 @@ export default auth((req) => {
 });
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/profile/:path*", "/categories/:path*", "/workers/:path*", "/payment/:path*", "/bookings/:path*", "/notifications/:path*", "/settings/:path*"],
+  matcher: [
+    "/dashboard/:path*",
+    "/profile/:path*",
+    "/categories/:path*",
+    "/workers/:path*",
+    "/payment/:path*",
+    "/bookings/:path*",
+    "/notifications/:path*",
+    "/settings/:path*",
+    "/worker/:path*",
+    "/jobs/post/:path*",
+  ],
 };
