@@ -56,7 +56,9 @@ export default function SignupPage() {
     <main className="flex min-h-screen flex-col items-center justify-center bg-gray-100 px-6 py-10">
       <div className="w-full max-w-sm rounded-3xl bg-white p-8 shadow-2xl">
         <div className="mb-6 flex flex-col items-center gap-2">
-          <Logo size={44} light={false} withWordmark={false} />
+          <Link href="/dashboard" aria-label="Go to dashboard">
+            <Logo size={44} light={false} withWordmark={false} />
+          </Link>
           <h1 className="font-display text-xl font-semibold text-brand-800">Create New ID</h1>
           <p className="text-center text-xs text-gray-500">Join BD Fixer to book trusted local workers.</p>
         </div>

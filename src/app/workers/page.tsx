@@ -25,7 +25,7 @@ export default function WorkersPage() {
         <AppNav />
       ) : (
         <header className="sticky top-0 z-40 flex items-center justify-between border-b border-brand-100 bg-white/95 px-4 py-2.5 backdrop-blur dark:border-slate-800 dark:bg-[#101823]/95">
-          <Link href="/" className="flex items-center gap-2">
+          <Link href="/dashboard" className="flex items-center gap-2">
             <Logo size={32} withWordmark={false} light={false} />
             <span className="font-display text-lg font-semibold text-brand-700 dark:text-brand-200">BD Fixer</span>
           </Link>

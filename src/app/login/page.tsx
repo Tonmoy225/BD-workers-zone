@@ -41,7 +41,7 @@ export default function LoginPage() {
     <main className="flex min-h-screen flex-col bg-brand-gradient">
       {/* Hero */}
       <div className="relative flex flex-col items-center justify-end px-6 pt-10 pb-16">
-        <Link href="/" className="absolute left-6 top-6">
+        <Link href="/dashboard" className="absolute left-6 top-6">
           <Logo size={36} withWordmark={false} />
         </Link>
         <HeroIllustration className="w-full max-w-sm" />
